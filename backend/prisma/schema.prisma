@@ -13,15 +13,16 @@ datasource db {
 }
 
 model User {
-  id            String    @id
+  id            String         @id
   name          String
   email         String
-  emailVerified Boolean   @default(false)
+  emailVerified Boolean        @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
   sessions      Session[]
   accounts      Account[]
+  githubAccount GithubAccount?
 
   @@unique([email])
   @@map("user")
@@ -73,4 +74,15 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model GithubAccount {
+  id             String    @id
+  githubId       String
+  githubLogin    String
+  accessToken    String
+  refreshToken   String?
+  tokenExpiresAt DateTime?
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

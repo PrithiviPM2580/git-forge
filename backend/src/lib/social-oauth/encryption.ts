@@ -1,0 +1,41 @@
+import crypto from "node:crypto";
+
+const ALGORITHM = "aes-256-gcm";
+const IV_LENGTH = 16;
+
+function getKey(): Buffer {
+  return crypto.scryptSync(
+    process.env.GITHUB_TOKEN_ENCRYPTION_KEY!,
+    "salt",
+    32,
+  );
+}
+
+export function encryptToken(token: string): string {
+  const iv = crypto.randomBytes(IV_LENGTH);
+  const cipher = crypto.createCipheriv(ALGORITHM, getKey(), iv);
+
+  let encrypted = cipher.update(token, "utf8", "hex");
+  encrypted += cipher.final("hex");
+
+  const authTag = cipher.getAuthTag().toString("hex");
+  return `${iv.toString("hex")}:${encrypted}:${authTag}`;
+}
+
+export function decryptToken(encrtpted: string): string {
+  const [ivHex, authTagHex, encryptedData] = encrtpted.split(".");
+
+  if (!ivHex || !authTagHex || !encryptedData) {
+    throw new Error("Invalid encrypted token format");
+  }
+
+  const iv = Buffer.from(ivHex, "hex");
+  const authTag = Buffer.from(authTagHex, "hex");
+  const decipher = crypto.createDecipheriv(ALGORITHM, getKey(), iv);
+  decipher.setAuthTag(authTag);
+
+  let decrypted = decipher.update(encryptedData, "hex", "utf8");
+  decrypted += decipher.final("utf8");
+
+  return decrypted;
+}
