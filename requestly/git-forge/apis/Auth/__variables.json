@@ -1,0 +1,10 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.11.0/collection-variables.json",
+  "Cookie": {
+    "id": "bb91fad3-10c4-4da5-b954-461bb68bd9dc",
+    "syncValue": "better-auth.session_token=JQnpZh92hCVepuYigVyzQwmIMQAmEdWg.1NgQgR%2BNqtFs%2FmVYCy9QTJU3AmqifAHHCaGyUNCKJCk%3D",
+    "type": "string",
+    "isEnabled": true,
+    "rank": "hmq5bxaju"
+  }
+}

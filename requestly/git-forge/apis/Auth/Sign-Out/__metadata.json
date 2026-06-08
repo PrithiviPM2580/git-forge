@@ -1,0 +1,10 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.11.0/metadata.json",
+  "type": "api",
+  "entryType": "http",
+  "id": "09131bb5-8986-4a72-a5b3-8858716c3eef",
+  "rank": "",
+  "url": "{{BASE_URL}}/auth/sign-out",
+  "method": "POST",
+  "contentType": "none"
+}
